@@ -6,6 +6,7 @@ import pandas as pd
 import gc
 
 from Packlib2DLoader import PackLib2DLoader
+from TDEarlyFeedBackAgent2D import TDEarlyFeedbackActorCritic2D
 from TwoDBinPackingEnv import Offline2DBinPackingEnv
 from MCAgent2D import MonteCarloActorCritic2D
 from TD2DAgent import TDActorCritic2D
@@ -195,6 +196,21 @@ def train(
         utilization = metrics["utilization"]
         packing_density = metrics["packing_density"]
         stability = metrics["stability"]
+
+        history.append({
+            "episode": episode,
+            "instance": instance.name,
+            "reward": reward,
+            "bins": bins,
+            "optimal_bins": instance.optimal_bins,
+            "utilization": utilization,
+            "packing_density": packing_density,
+            "stability": stability,
+            "actor_loss": actor_loss,
+            "critic_loss": critic_loss,
+            "gradient_variance": gradient_variance,
+            "gradient_norm": gradient_norm
+        })
         
 
         # =================================
@@ -322,7 +338,7 @@ print("Test:", len(test_instances))
 # Multiple Seeds
 # ==================================================
 
-seeds = [  19, 20, 21, 22, 23, 24, 42]
+seeds = [  1, 2, 3, 4, 5, 6, 7, 8, 9, 10,11, 12, 13, 14, 15, 16, 17, 18, 19, 20,21, 22, 23, 24, 42]
 
 for seed in seeds:
 
@@ -374,7 +390,7 @@ for seed in seeds:
     print("Agent is MonteCarloActorCritic")
     '''
 
-
+    '''
     #===============================
     # Initialize TD Agent
     #===============================
@@ -387,7 +403,21 @@ for seed in seeds:
     )
     agent_type = "TD_2D"
     print("Agent is TDActorCritic")
+    '''
+    # =================================
+    # Initialize TD with Early Feedback Agent
+    # =================================
 
+    agent = TDEarlyFeedbackActorCritic2D(
+        actor_state_dim=state_dim,
+        critic_state_dim=state_dim,
+        alpha=30.0,
+        beta=10.0,
+        mu=2.0
+    )
+    agent_type = "TD_Early_Feedback_2D"
+    print("Agent is TDEarlyFeedbackActorCritic")
+    
     # =================================
     # Training
     # =================================
