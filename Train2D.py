@@ -372,7 +372,7 @@ for seed in seeds:
     gc.collect()
 
 
-    '''
+    
     # =================================
     # Initialize Monte Carlo Agent
     # =================================
@@ -388,7 +388,7 @@ for seed in seeds:
     agent_type = "MC_2D"
 
     print("Agent is MonteCarloActorCritic")
-    '''
+   
 
     '''
     #===============================
@@ -403,6 +403,8 @@ for seed in seeds:
     )
     agent_type = "TD_2D"
     print("Agent is TDActorCritic")
+
+    '''
     '''
     # =================================
     # Initialize TD with Early Feedback Agent
@@ -417,7 +419,7 @@ for seed in seeds:
     )
     agent_type = "TD_Early_Feedback_2D"
     print("Agent is TDEarlyFeedbackActorCritic")
-    
+    '''
     # =================================
     # Training
     # =================================
